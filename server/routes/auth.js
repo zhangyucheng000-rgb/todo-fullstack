@@ -1,11 +1,12 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import db from '../db.js';
+import { getDb } from '../db.js';
 import { generateToken } from '../middleware/auth.js';
 
 const router = Router();
 
 router.post('/register', (req, res) => {
+  const db = getDb();
   const { username, password } = req.body;
 
   if (!username || !password) {
@@ -32,6 +33,7 @@ router.post('/register', (req, res) => {
 });
 
 router.post('/login', (req, res) => {
+  const db = getDb();
   const { username, password } = req.body;
 
   if (!username || !password) {

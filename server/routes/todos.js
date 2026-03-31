@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import db from '../db.js';
+import { getDb } from '../db.js';
 import { authMiddleware } from '../middleware/auth.js';
 
 const router = Router();
@@ -7,6 +7,7 @@ router.use(authMiddleware);
 
 // 获取所有 Todo（按日期排序）
 router.get('/', (req, res) => {
+  const db = getDb();
   const { sort = 'desc', completed } = req.query;
   const order = sort === 'asc' ? 'ASC' : 'DESC';
 
@@ -25,6 +26,7 @@ router.get('/', (req, res) => {
 
 // 创建 Todo
 router.post('/', (req, res) => {
+  const db = getDb();
   const { title, description = '' } = req.body;
   if (!title || !title.trim()) {
     return res.status(400).json({ error: '标题不能为空' });
@@ -40,6 +42,7 @@ router.post('/', (req, res) => {
 
 // 更新 Todo
 router.put('/:id', (req, res) => {
+  const db = getDb();
   const todo = db.prepare('SELECT * FROM todos WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
   if (!todo) {
     return res.status(404).json({ error: 'Todo 不存在' });
@@ -62,6 +65,7 @@ router.put('/:id', (req, res) => {
 
 // 删除 Todo
 router.delete('/:id', (req, res) => {
+  const db = getDb();
   const todo = db.prepare('SELECT * FROM todos WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
   if (!todo) {
     return res.status(404).json({ error: 'Todo 不存在' });
