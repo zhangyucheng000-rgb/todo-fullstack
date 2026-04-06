@@ -322,6 +322,12 @@ export default function App() {
             Todo App
           </h1>
           <div className="flex items-center gap-2">
+            <a
+              href="/typer"
+              className="text-sm px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-medium hover:from-cyan-700 hover:to-purple-700 transition"
+            >
+              Typer
+            </a>
             <span className="text-sm text-gray-500 dark:text-gray-400 hidden sm:inline">
               {user.username}
             </span>
